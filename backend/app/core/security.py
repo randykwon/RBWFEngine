@@ -6,6 +6,7 @@ from uuid import UUID
 from fastapi import Depends, Header, HTTPException, status
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
 from app.core.database import get_db
 
 
@@ -27,6 +28,13 @@ async def get_current_user(
     db: Session = Depends(get_db),
 ) -> CurrentUser:
     from app.services.rbac import rbac_service
+
+    settings = get_settings()
+    if not settings.enable_demo_auth:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Demo header authentication is disabled",
+        )
 
     rbac_service.ensure_seed_data(db)
 

@@ -34,6 +34,7 @@ app.dependency_overrides[get_db] = override_get_db
 def reset_database(tmp_path, monkeypatch) -> Generator[None, None, None]:
     get_settings.cache_clear()
     monkeypatch.setenv("RBWF_DAG_REPOSITORY_PATH", str(tmp_path / "dags"))
+    monkeypatch.setenv("RBWF_ENABLE_DEMO_AUTH", "true")
     Base.metadata.drop_all(bind=engine)
     Base.metadata.create_all(bind=engine)
     yield

@@ -12,6 +12,11 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./rbwf_local.db"
     dag_repository_path: str = "../airflow/dags"
     jwt_secret: str = "replace-me-in-production"
+    enable_demo_auth: bool = True
+    oidc_issuer: str | None = None
+    oidc_audience: str | None = None
+    oidc_jwks_url: str | None = None
+    oidc_clock_skew_seconds: int = 60
     airflow_use_mock: bool = True
     airflow_base_url: str = "http://localhost:8080"
     airflow_username: str = "airflow"

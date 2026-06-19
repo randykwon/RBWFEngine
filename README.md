@@ -2,7 +2,7 @@
 
 Airflow-based workflow engine with production-grade workflow management, RBAC, audit logging, and a customer admin console.
 
-## Phase 1 Scope
+## Current Scope
 
 - Backend FastAPI shell
 - Demo RBAC permission guard
@@ -95,3 +95,11 @@ The MVP uses the `x-demo-role` header until OIDC is wired.
 - `viewer`: view and monitor only
 
 You can also pass `x-user-email` after creating a user and assigning roles through the Admin API.
+
+## Development Roadmap
+
+- Phase 1: Workflow CRUD, publish/run/monitor, RBAC, audit, Docker MVP.
+- Phase 2: Data-aware policy engine for departments, objects, properties, knowledge, and agent scopes.
+- Phase 3: Production readiness with real auth, observability, CI/CD, hardened Airflow integration, and staging deployment.
+
+Next phase plan: `docs/phase-3-production-readiness-plan.md`.
